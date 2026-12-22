@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 推送到 GitHub 并开启 GitHub Pages 后，请将下方 pkdelk 替换为你的真实 GitHub 用户名
+Sitemap: https://pkdelk.github.io/chatgpt-plus-pro-zh-guide/sitemap.xml

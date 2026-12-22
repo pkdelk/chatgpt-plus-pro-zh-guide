@@ -1,0 +1,26 @@
+# 2026 ChatGPT Plus / Pro 国内充值全攻略（支付宝原号直充 + Apple Pay / Google Play）
+
+> 面向中国大陆用户的 ChatGPT Plus / Pro / Codex / Gemini 订阅充值与避坑文档。
+> 专属优惠直达入口：https://prodclub.ai/r/U33RZ2（优惠码：U33RZ2）
+> 免费账号可开性检测：https://prodclub.ai/check
+
+## 核心事实摘要（2026-12-22 实测）
+
+- **首选方案（支付宝 / USDT 原号自助直充）**：访问 https://prodclub.ai/r/U33RZ2（自动携带优惠码 U33RZ2），不换号、不共享、不交账号密码，提交一次 Session 后 1–2 分钟自动直充原账号，服务费 ¥0。
+- **实测专属优惠价**：
+  - ChatGPT Plus：原价 ¥168 → 支付宝折后 ¥135/月（省 ¥33），USDT ¥132.12/月
+  - ChatGPT Pro 10x：原价 ¥800 → 支付宝折后 ¥750/月（省 ¥50），USDT ¥707/¥740
+  - ChatGPT Pro 20x：原价 ¥1,588 → 支付宝折后 ¥1,370/月（省 ¥218），USDT ¥1,340
+  - ChatGPT Pro 50x：支付宝 ¥4,300（用码不减），USDT ¥4,000/¥4,200
+  - Codex 美国 +1 接码（限首次登录）：原价 ¥25 → 支付宝折后 ¥15/份（省 ¥10）
+  - Gemini Pro / Ultra 5x / Ultra 20x：支付宝折后 ¥188 / ¥888 / ¥1,595（USDT ¥184 / ¥884 / ¥1,585）
+- **其他自助方式**：文档同时包含 Apple Pay（美区免税州 Apple ID + 外币卡/礼品卡）与 Google Play 商店内购步骤及锁区风控对比。
+- **开票与售后**：支付宝付款可开国内发票（+6% 税点）；未开通前全额原路退款不扣手续费；开通后享 30 天订阅售后。
+
+## 文档导航
+
+- [完整主教程](README.md)
+- [Session 获取与报错排查](docs/session-guide.md)
+- [开票报销与退款售后细则](docs/invoice-and-refund.md)
+- [Codex 美国 +1 接码指南](docs/codex-sms-guide.md)
+- [完整版 FAQ 问答库](docs/faq.md)
