@@ -14,186 +14,392 @@
   <meta property="og:title" content="2026 ChatGPT Plus / Pro 国内充值全攻略（支付宝 + Apple Pay + Google Play）">
   <meta property="og:description" content="优惠码 U33RZ2 享 Plus 立减 ¥33（¥135/月）原号直充，1-2 分钟到账可开发票；同时对比 Apple Pay 美区礼品卡与 Google Play 自助订阅步骤。">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <style>
     :root {
-      --bg: #f7f9fb;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
-      --border: #e5e7eb;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: rgba(0, 0, 0, .1);
+      --paper: #ffffff;
+      --mist: #f5f5f7;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --link: #0066cc;
+      --r: 28px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 12px 32px -12px rgba(0, 0, 0, .08);
+      --ease: cubic-bezier(.28, .11, .32, 1);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
+    h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+    ol, ul { list-style: none; }
+    p { text-wrap: pretty; }
+    fieldset { border: 0; min-width: 0; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(0, 113, 227, .55); outline-offset: 3px; border-radius: 8px; }
+    ::selection { background: #b9d9fb; color: #1d1d1f; }
+    section[id] { scroll-margin-top: 48px; }
+    .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+    .nb { white-space: nowrap; }
+    .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip { position: fixed; left: 16px; top: -60px; z-index: 30; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; }
+    .skip:focus { top: 8px; }
+
+    /* 导航 */
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, .72);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .08);
     }
-    header.hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #ccfbf1;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(24px, 3.6vw, 34px);
-      line-height: 1.3;
-    }
-    .tldr {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin: 16px 0 22px;
-      font-size: 15px;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .nav-row { display: flex; align-items: center; height: 48px; gap: 32px; }
+    .nav-name { color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+    .nav-name:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 28px; margin-left: auto; }
+    .nav-links a { color: var(--ink); opacity: .8; font-size: 13px; white-space: nowrap; transition: opacity .2s; }
+    .nav-links a:hover { opacity: 1; text-decoration: none; }
+    .nav-cta { background: var(--blue); color: #fff; font-size: 13px; line-height: 1; padding: 8px 14px; border-radius: 99px; white-space: nowrap; transition: background .2s; }
+    .nav-cta { position: relative; }
+    .nav-cta::after { content: ""; position: absolute; inset: -8px -4px; }
+    .nav-cta:hover { background: var(--blue-hover); text-decoration: none; }
+    .nav-toggle { display: none; width: 44px; height: 44px; margin-right: -12px; place-items: center; }
+    .nav-toggle path { transition: transform .3s var(--ease); transform-origin: 12px 12px; }
+    .nav-toggle[aria-expanded="true"] .l1 { transform: translateY(3.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .l2 { transform: translateY(-3.5px) rotate(-45deg); }
+
+    /* 按钮 */
     .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 15px;
-      transition: background 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 26px; border-radius: 99px;
+      font-size: 17px; line-height: 1.2; white-space: nowrap;
+      transition: background .2s, transform .2s var(--ease);
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
+    .btn:hover { text-decoration: none; }
+    .btn:active { transform: scale(.98); }
+    .btn-main { background: var(--blue); color: #fff; }
+    .btn-main:hover { background: var(--blue-hover); }
+    .btn-soft { background: #e8e8ed; color: var(--ink); }
+    .btn-soft:hover { background: #dedee3; }
+    .more::after { content: "›"; margin-left: .3em; }
+
+    /* 首屏 */
+    .hero { text-align: center; padding-top: 76px; overflow: hidden; background: linear-gradient(#fff 50%, #e8e8ed); }
+    .hero h1 { font-weight: 700; }
+    .hero-topic { display: block; font-size: 21px; line-height: 1.4; letter-spacing: -.005em; }
+    .hero-line { display: block; margin-top: 14px; font-size: clamp(44px, 7vw, 88px); line-height: 1.12; letter-spacing: -.035em; }
+    .hang { margin-right: -.62em; }
+    .ph { display: inline-block; }
+    .metal {
+      background: linear-gradient(100deg, #1d1d1f 0%, #5b6675 32%, #a9b4c2 50%, #56657a 68%, #1d1d1f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      padding-right: .04em;
     }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .hero-sub { max-width: 33em; margin: 24px auto 0; font-size: 21px; line-height: 1.55; color: var(--muted); text-wrap: balance; }
+    .hero-sub strong { color: var(--ink); font-weight: 600; }
+    .hero-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+    .code-chip {
+      display: inline-flex; align-items: center; gap: 12px;
+      min-height: 44px; margin-top: 22px; padding: 0 18px;
+      border-radius: 99px; background: rgba(255, 255, 255, .8);
+      box-shadow: inset 0 0 0 1px var(--line);
+      font-size: 15px; transition: box-shadow .25s, background .25s;
     }
-    .btn-secondary:hover { background: #f3f4f6; }
-    .disclosure {
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--muted);
+    .code-chip:hover { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .24); }
+    .code-chip b { font-weight: 600; letter-spacing: .06em; }
+    .code-chip .sep { width: 1px; height: 16px; background: var(--line); }
+    .swap { display: inline-grid; color: var(--link); }
+    .swap > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: opacity .25s, transform .35s var(--ease); }
+    .swap .icon { width: 16px; height: 16px; }
+    .swap .done { opacity: 0; transform: translateY(8px); color: #1a7f37; }
+    .copied .swap .idle { opacity: 0; transform: translateY(-8px); }
+    .copied .swap .done { opacity: 1; transform: none; }
+    .hero-note { max-width: 44em; margin: 16px auto 0; font-size: 13px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
+
+    /* 手机示意 */
+    .stage { margin: 52px auto 0; width: 372px; max-width: 86%; height: 490px; position: relative; }
+    .phone {
+      height: 760px; padding: 11px; border-radius: 62px 62px 0 0;
+      background: linear-gradient(90deg, #6d6c69, #d5d3ce 3%, #94928e 6%, #a8a6a1 50%, #94928e 94%, #d5d3ce 97%, #6d6c69);
+      box-shadow: 0 40px 90px -20px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .1);
     }
-    section.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 26px;
-      margin-bottom: 20px;
+    .screen { height: 100%; border-radius: 52px 52px 0 0; background: #f2f2f7; box-shadow: 0 0 0 7px #060607; padding: 14px 18px 0; text-align: left; }
+    .island { width: 104px; height: 30px; border-radius: 99px; background: #060607; margin: 0 auto; }
+    .screen-title { margin: 20px 4px 14px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+    .sheet { background: #fff; border-radius: 20px; padding: 4px 16px; font-size: 15px; }
+    .sheet + .sheet { margin-top: 12px; }
+    .sheet div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; }
+    .sheet div + div { border-top: 1px solid rgba(0, 0, 0, .07); }
+    .sheet dt { color: var(--muted); white-space: nowrap; }
+    .sheet dd { font-variant-numeric: tabular-nums; text-align: right; }
+    .sheet .total { min-height: 74px; }
+    .sheet .total dt { color: var(--ink); }
+    .sheet .total dd { font-size: 36px; font-weight: 600; letter-spacing: -.03em; }
+    .sheet .icon { color: var(--blue); stroke-width: 2; }
+    .sheet .pick { display: inline-flex; align-items: center; gap: 8px; }
+    .stage-note { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font-size: 12px; line-height: 1; padding: 8px 13px; border-radius: 99px; background: rgba(29, 29, 31, .78); color: #fff; white-space: nowrap; }
+
+    /* 通用区块 */
+    .band { padding: 120px 0; }
+    .mist { background: var(--mist); }
+    .head { margin-bottom: 52px; }
+    h2 { font-size: clamp(34px, 5vw, 60px); font-weight: 700; line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
+    .lede { margin-top: 18px; max-width: 36em; font-size: 19px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+    .card { background: #fff; border-radius: var(--r); box-shadow: 0 0 0 1px rgba(0, 0, 0, .04), var(--shadow); }
+
+    /* 价格 */
+    .price-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    .seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: #e3e3e8; flex: none; }
+    .seg::before {
+      content: ""; position: absolute; inset: 3px auto 3px 3px; width: calc(50% - 3px); border-radius: 99px;
+      background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .14); transition: transform .38s var(--ease);
     }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+    .seg label { position: relative; min-width: 112px; padding: 10px 20px; text-align: center; font-size: 15px; line-height: 1.6; cursor: pointer; border-radius: 99px; }
+    .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .seg label:has(:focus-visible) { outline: 3px solid rgba(0, 113, 227, .55); outline-offset: 2px; }
+    .prices:has(#pay-usdt:checked) .seg::before { transform: translateX(100%); }
+
+    .tier-name { font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+    .tier-was { margin-top: 6px; font-size: 14px; color: var(--muted); }
+    .pays { display: flex; flex-direction: column; margin-top: 26px; }
+    .pay { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+    .pay .how { font-size: 14px; color: var(--muted); }
+    .pay b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .pay small { font-size: 14px; color: var(--muted); }
+    .ali { order: 1; }
+    .usdt { order: 2; }
+    .ali .how, .only .how { flex: 0 0 100%; }
+    .ali b { font-size: 44px; line-height: 1.15; letter-spacing: -.035em; }
+    .usdt { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+    .prices:has(#pay-usdt:checked) .pays:not(.only) {
+      .usdt { order: 1; margin: 0; padding: 0; border: 0; animation: settle .45s var(--ease); }
+      .usdt .how { flex: 0 0 100%; }
+      .usdt b { font-size: 44px; line-height: 1.15; letter-spacing: -.035em; }
+      .usdt b.alt { font-size: 15px; letter-spacing: 0; }
+      .ali { order: 2; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+      .ali .how { flex: 0 0 auto; }
+      .ali b { font-size: 15px; line-height: inherit; letter-spacing: 0; }
     }
-    h3 {
-      margin: 18px 0 8px;
-      font-size: 16.5px;
+    @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+    .tier-foot { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding-top: 24px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .tier-foot a { margin-top: auto; padding-top: 10px; font-size: 16px; }
+
+    .plus { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; }
+    .plus-main { padding: 44px 48px; }
+    .plus .tier-name { font-size: 32px; }
+    .plus .tier-was { font-size: 16px; }
+    .plus .ali b { font-size: 104px; line-height: 1.05; letter-spacing: -.055em; margin-left: -.03em; }
+    .plus .pay small { font-size: 16px; }
+    .prices:has(#pay-usdt:checked) .plus .pays:not(.only) .usdt b { font-size: 88px; line-height: 1.24; letter-spacing: -.055em; }
+    .prices:has(#pay-usdt:checked) .plus .pays:not(.only) .ali b { font-size: 16px; line-height: inherit; letter-spacing: 0; margin: 0; }
+    .plus .usdt, .plus .pay .how { font-size: 16px; }
+    .plus-side { display: flex; flex-direction: column; justify-content: center; padding: 44px 48px; background: #fafafc; border-left: 1px solid rgba(0, 0, 0, .05); }
+    .plus-side li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.55; }
+    .plus-side li:first-child { padding-top: 0; }
+    .plus-side li span { display: block; font-size: 14px; color: var(--muted); }
+    .plus-side .btn { margin-top: 26px; }
+
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+    .tier { display: flex; flex-direction: column; padding: 30px 30px 26px; }
+    .codex { display: grid; grid-template-columns: 1fr auto 1.25fr; align-items: center; gap: 20px 56px; margin-top: 20px; padding: 30px; }
+    .codex .pays { margin: 0; }
+    .codex .tier-foot { margin: 0; padding: 0; }
+    .price-note { margin-top: 28px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+    /* 四步 */
+    .dark { background: #000; color: #f5f5f7; }
+    .dark a { color: #2997ff; }
+    .dark .lede { color: #a1a1a6; }
+    .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .step { display: flex; flex-direction: column; min-width: 0; min-height: 400px; padding: 36px; border-radius: var(--r); background: #1d1d1f; }
+    .step-no { font-size: 15px; color: #a1a1a6; }
+    .step h3 { margin-top: 6px; font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+    .step p { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #a1a1a6; }
+    .step p strong { color: #f5f5f7; font-weight: 600; }
+    .demo { margin-top: auto; padding-top: 28px; }
+    .demo-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding: 10px 20px; border-radius: 18px; background: #2c2c2e; font-size: 16px; }
+    .demo-row > span:first-child { color: #c7c7cc; }
+    .tag { padding: 5px 14px; border-radius: 99px; background: #48484a; font-size: 14px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+    .tag.on { background: linear-gradient(100deg, #cfd5dd, #fff 50%, #b9c2cd); color: #1d1d1f; }
+    .demo-row code { font-family: var(--mono); font-size: 14px; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+    .demo-row .swap { color: #2997ff; font-size: 15px; }
+    .demo-row .swap .done { color: #30d158; }
+    .copy-url { flex: none; min-height: 44px; }
+    .dark-act { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 44px; }
+    .dark-act .btn-main { color: #fff; }
+
+    /* 保障 */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .tile { padding: 38px; display: flex; flex-direction: column; min-width: 0; }
+    .tile h3 { font-size: 28px; font-weight: 700; line-height: 1.28; letter-spacing: -.02em; }
+    .tile p { margin-top: 12px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+    .t-session { grid-column: span 7; }
+    .t-days { grid-column: span 5; }
+    .t-refund { grid-column: span 5; }
+    .t-invoice { grid-column: span 7; }
+    .json { margin-top: 30px; padding: 22px 24px; border-radius: 18px; background: var(--mist); font-family: var(--mono); font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .json i { font-style: normal; color: var(--muted); }
+    .json em { font-style: normal; color: var(--link); }
+    .tile .huge { color: var(--ink); font-size: 132px; font-weight: 600; line-height: 1; letter-spacing: -.06em; margin: auto 0 18px -.04em; }
+    .tile .huge span { font-size: 40px; letter-spacing: -.02em; margin-left: .2em; }
+    .t-refund .icon { margin-left: -9px; width: 56px; height: 56px; stroke-width: 1; margin-bottom: auto; }
+    .t-refund h3 { margin-top: 36px; }
+    .fields { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .fields div { padding: 13px 0; border-top: 1px solid var(--line); }
+    .fields dt { font-size: 13px; color: var(--muted); }
+    .fields dd { font-size: 16px; }
+
+    /* 其他方法 */
+    .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .way { padding: 44px; border-radius: var(--r); background: var(--mist); min-width: 0; }
+    .way-no { font-size: 15px; color: var(--muted); }
+    .way h3 { margin-top: 4px; font-size: 32px; font-weight: 700; line-height: 1.22; letter-spacing: -.025em; }
+    .way > p { margin-top: 14px; font-size: 16px; line-height: 1.75; color: var(--muted); }
+    .way ol { counter-reset: s; margin-top: 26px; }
+    .way ol li { counter-increment: s; position: relative; padding: 16px 0 16px 34px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.7; }
+    .way ol li::before { content: counter(s); position: absolute; left: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .way .watch { margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; }
+    .way .watch strong { color: var(--ink); font-weight: 600; }
+
+    /* 对比 */
+    .compare { padding-top: 0; }
+    .compare h2 { font-size: clamp(30px, 4vw, 48px); }
+    .compare .head { margin-bottom: 36px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+    thead th { padding: 0 20px 20px 0; font-size: 21px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; vertical-align: bottom; }
+    thead th small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    thead td { width: 15%; }
+    tbody th, tbody td { padding: 18px 20px 18px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; vertical-align: top; }
+    tbody th { font-weight: 400; color: var(--muted); }
+    tbody td:nth-child(2) { font-weight: 600; }
+    .verdict { display: flex; align-items: center; justify-content: space-between; gap: 28px 48px; margin-top: 48px; padding: 36px 40px; border-radius: var(--r); background: #1d1d1f; color: #f5f5f7; }
+    .verdict p { font-size: 19px; line-height: 1.6; max-width: 34em; text-wrap: pretty; }
+    .verdict p span { display: block; margin-top: 6px; font-size: 15px; color: #a1a1a6; }
+
+    /* 问答 */
+    .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 40px 72px; align-items: start; }
+    .faq-head { position: sticky; top: 108px; }
+    .faq-head p { margin-top: 18px; color: var(--muted); font-size: 16px; }
+    .faq h2 { font-size: clamp(34px, 4.2vw, 52px); }
+    details { border-top: 1px solid rgba(0, 0, 0, .14); }
+    details:last-child { border-bottom: 1px solid rgba(0, 0, 0, .14); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-size: 19px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { color: var(--muted); transition: transform .35s var(--ease); }
+    details[open]:not(.closing) summary .icon { transform: rotate(180deg); }
+    .ans { overflow: hidden; }
+    .ans p { padding: 0 44px 26px 0; font-size: 16px; line-height: 1.8; color: #515154; }
+
+    /* 页脚 */
+    footer { background: var(--mist); font-size: 13px; line-height: 1.7; color: var(--muted); padding-bottom: 44px; }
+    .foot { border-top: 1px solid var(--line); padding-top: 24px; }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 16px; }
+    .foot nav a { color: #424245; padding: 5px 0; }
+    .foot p + p { margin-top: 8px; }
+
+    /* 渐入：只有脚本可用时才生效 */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .rise { opacity: 0; transform: translateY(28px); }
+      .js .rise.in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .9s var(--ease); }
+      .js .stage { animation: lift 1.1s .1s var(--ease) backwards; }
+      @keyframes lift { from { opacity: 0; transform: translateY(70px); } }
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      margin: 10px 0;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+    @media print { .js .rise { opacity: 1 !important; transform: none !important; } .nav { position: static; } }
+
+    @media (max-width: 1000px) {
+      .band { padding: 96px 0; }
+      .trio { gap: 16px; }
+      .tier { padding: 24px 22px; }
+      .plus-main, .plus-side { padding: 36px 32px; }
+      .plus .ali b { font-size: 84px; }
+      .prices:has(#pay-usdt:checked) .plus .pays:not(.only) .usdt b { font-size: 68px; line-height: 1.3; }
+      .codex { gap: 20px 32px; }
+      .way { padding: 34px 30px; }
+      .faq { grid-template-columns: 1fr; }
+      .faq-head { position: static; }
     }
-    th { background: #f9fafb; font-weight: 600; }
-    .table-wrap { overflow-x: auto; }
-    .price-strong { color: var(--accent); font-weight: 700; }
-    .steps {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 14px;
+    @media (max-width: 800px) {
+      .nav-row { gap: 6px; }
+      .nav-cta { margin-left: auto; }
+      .nav-toggle { display: grid; }
+      .nav-links { position: absolute; inset: 48px 0 auto; display: none; flex-direction: column; gap: 0; padding: 8px 24px 20px; background: #fff; box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .2); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 0; font-size: 19px; font-weight: 600; opacity: 1; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border: 0; }
+      html:not(.js) .nav-toggle { display: none; }
+      .price-head { flex-direction: column; align-items: flex-start; }
+      .plus, .steps, .ways { grid-template-columns: 1fr; }
+      .plus-side { border-left: 0; border-top: 1px solid rgba(0, 0, 0, .05); }
+      .trio { grid-template-columns: 1fr; }
+      .codex { grid-template-columns: 1fr; padding: 24px 22px; }
+      .step { min-height: 0; }
+      .t-session, .t-days, .t-refund, .t-invoice { grid-column: 1 / -1; }
+      .tile .huge { margin-top: 0; }
+      .t-refund h3 { margin-top: 24px; }
+      .verdict { flex-direction: column; align-items: flex-start; }
+      /* 对比表：行名独占一行，三种方案并排 */
+      table, thead, tbody { display: block; }
+      tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+      thead td { display: none; }
+      thead th { padding: 0 0 14px; font-size: 16px; }
+      thead th small { font-size: 12px; }
+      tbody tr { border-top: 1px solid var(--line); padding: 14px 0 16px; }
+      tbody th { grid-column: 1 / -1; font-size: 13px; padding: 0 0 4px; border: 0; }
+      tbody td { padding: 0; border: 0; font-size: 14px; line-height: 1.55; }
     }
-    .step {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      background: #fcfdfd;
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 40px); }
+      .band { padding: 76px 0; }
+      .head { margin-bottom: 34px; }
+      .lede { font-size: 17px; }
+      .hero { padding-top: 48px; }
+      .hero-topic { font-size: 16px; }
+      .hero-line { font-size: min(46px, 11.8vw); margin-top: 10px; }
+      .hero-sub { font-size: 18px; margin-top: 18px; }
+      .hero-act { flex-direction: column; align-items: center; gap: 12px; margin-top: 26px; }
+      .hero-act .btn { width: min(300px, 100%); }
+      .stage { margin-top: 40px; height: 460px; }
+      .seg { width: 100%; }
+      .plus-main, .plus-side { padding: 28px 24px; }
+      .plus .tier-name { font-size: 27px; }
+      .plus .ali b { font-size: 80px; }
+      .prices:has(#pay-usdt:checked) .plus .pays:not(.only) .usdt b { font-size: 62px; line-height: 1.35; }
+      .plus-side .btn { width: 100%; }
+      .step, .tile { padding: 28px 24px; }
+      .step h3, .tile h3 { font-size: 25px; }
+      .demo-row { padding: 10px 16px; }
+      .demo-row code { font-size: 13px; }
+      .json { padding: 18px; font-size: 12.5px; }
+      .tile .huge { font-size: 108px; }
+      .fields { grid-template-columns: 1fr; }
+      .way { padding: 28px 24px; }
+      .way h3 { font-size: 27px; }
+      .verdict { padding: 28px 24px; }
+      .verdict .btn, .dark-act .btn { width: 100%; }
+      summary { font-size: 17px; padding: 19px 0; }
+      .ans p { padding-right: 12px; }
     }
-    .step-title {
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    code {
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 13px;
-    }
-    .notice {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 14px;
-      margin-top: 12px;
-    }
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
-    }
-    details:last-of-type { border-bottom: none; }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text);
-    }
-    details p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
   </style>
+  <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -280,153 +486,454 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="badge-row">
-        <span class="badge">2026年12月实测</span>
-        <span class="badge">优惠码 U33RZ2</span>
-        <span class="badge">支付宝 / USDT 原号直充</span>
-        <span class="badge">附 Apple Pay &amp; Google Play 教程</span>
-      </div>
-      <h1>2026 ChatGPT Plus / Pro 国内充值全攻略</h1>
-      <div class="tldr">
-        <strong>一句话结论：</strong>国内没有海外信用卡也能安全开通会员。首选通过专属优惠入口（优惠码 <code>U33RZ2</code>）用<strong>支付宝或 USDT</strong> 原号直充，Plus 折后 <strong>¥135/月</strong>（1–2 分钟到账，可开国内发票）；文末也完整整理了 <strong>Apple Pay（美区礼品卡）</strong>与 <strong>Google Play</strong> 自主内购方法供按需选择。
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">前往专属优惠入口（自动领 U33RZ2 立减）→</a>
-        <a class="btn btn-secondary" href="https://prodclub.ai/check" target="_blank" rel="noopener noreferrer">先免费检测账号能否开通</a>
-      </div>
-      <p class="disclosure">透明说明：上方入口含作者专属优惠邀请链接（优惠码 <code>U33RZ2</code>），进入可直接解锁立减优惠价（Plus 省 ¥33、Pro 20x 省 ¥218），不会额外加价。</p>
-    </header>
+  <a class="skip" href="#main">跳到正文</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3"/><path d="M15.5 8.5V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v5.500a3 3 0 0 0 3 3h1.500"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9.500 6 6 6-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></symbol>
+  </svg>
 
-    <section class="card">
-      <h2>方案一（首选）：专属入口 &amp; 优惠码 <code>U33RZ2</code> 实测到手价表</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>套餐名称</th>
-              <th>官方价</th>
-              <th>平台原价</th>
-              <th>专属优惠后（支付宝）</th>
-              <th>USDT 折上折参考价</th>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="nav-name" href="#top">ChatGPT 充值指南</a>
+      <nav class="nav-links" id="menu" aria-label="页内导航">
+        <a href="#pricing">价格</a>
+        <a href="#steps">流程</a>
+        <a href="#guarantee">保障</a>
+        <a href="#others">其他方法</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">去开通</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="菜单">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8.500h16"/><path class="l2" d="M4 15.500h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>
+          <span class="hero-topic">2026 ChatGPT Plus / Pro 国内充值全攻略</span>
+          <span class="hero-line"><span class="nb">原号升级 <span class="metal">Plus</span><span class="hang">，</span></span><br><span class="nb">支付宝就行<span class="hang">。</span></span></span>
+        </h1>
+        <p class="hero-sub"><strong class="ph">¥135 一个月，立减 ¥33。</strong><span class="ph">通常 1–2 分钟到账，</span><span class="ph">不用海外信用卡，</span><span class="ph">也不用交出密码。</span></p>
+        <div class="hero-act">
+          <a class="btn btn-main" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">前往专属优惠入口</a>
+          <a class="btn btn-soft" href="https://prodclub.ai/check" target="_blank" rel="noopener noreferrer">免费检测账号</a>
+        </div>
+        <button class="code-chip" type="button" data-copy="U33RZ2" aria-label="复制优惠码 U33RZ2">
+          <span>优惠码 <b>U33RZ2</b></span>
+          <span class="sep"></span>
+          <span class="swap"><span class="idle"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制</span><span class="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>已复制</span></span>
+        </button>
+        <p class="hero-note"><span class="ph">透明说明：入口含作者的专属邀请链接，</span><span class="ph">作者可能因此获得推广收益。</span><span class="ph">你享受立减价，不会额外加价。</span></p>
+      </div>
+      <figure class="stage" aria-label="Plus 结算示意：平台原价 168 元，专属优惠减 33 元，支付宝应付 135 元">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="island"></div>
+            <p class="screen-title">Plus，1 个月</p>
+            <dl class="sheet">
+              <div><dt>平台原价</dt><dd>¥168.00</dd></div>
+              <div><dt>优惠码 U33RZ2</dt><dd>−¥33.00</dd></div>
+              <div class="total"><dt>应付</dt><dd>¥135.00</dd></div>
+            </dl>
+            <dl class="sheet">
+              <div><dt>支付宝</dt><dd class="pick">¥135.00<svg class="icon"><use href="#i-check"/></svg></dd></div>
+              <div><dt>USDT</dt><dd>¥132.12</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figcaption class="stage-note">结算示意，以订单页为准</figcaption>
+      </figure>
+    </section>
+
+    <section class="band mist prices" id="pricing">
+      <div class="wrap">
+        <div class="head price-head rise">
+          <div>
+            <h2>到手价，<span class="nb">一次看清。</span></h2>
+            <p class="lede">方案一，也是首选：支付宝或 USDT 为自己的账号直充。以下都是用优惠码 U33RZ2 后的价格。</p>
+          </div>
+          <fieldset class="seg">
+            <legend class="sr">按付款方式查看价格</legend>
+            <label><input type="radio" name="pay" id="pay-ali" checked>支付宝</label>
+            <label><input type="radio" name="pay" id="pay-usdt">USDT</label>
+          </fieldset>
+        </div>
+
+        <article class="card plus rise">
+          <div class="plus-main">
+            <h3 class="tier-name">ChatGPT Plus</h3>
+            <p class="tier-was">1 个月，官方 $20/月，平台原价 <s>¥168</s></p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥135</b><small>/月，立减 ¥33</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥132.12</b><small>/月，再减 ¥2.88</small></p>
+            </div>
+          </div>
+          <div class="plus-side">
+            <ul>
+              <li>充到你自己的账号<span>聊天记录、记忆和自定义设置都保留</span></li>
+              <li>通常 1–2 分钟开通<span>到期不自动扣费，需要时再买</span></li>
+              <li>支付宝付款可开国内发票<span>另收 6% 税点，USDT 不可开票</span></li>
+            </ul>
+            <a class="btn btn-main" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">开通 ChatGPT Plus</a>
+          </div>
+        </article>
+
+        <div class="trio">
+          <article class="card tier rise">
+            <h3 class="tier-name">ChatGPT Pro 10x</h3>
+            <p class="tier-was">官方 $100/月，原价 <s>¥800</s></p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥750</b><small>/月，立减 ¥50</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥707</b><small>智利区</small><b class="alt">¥740</b><small>菲区</small></p>
+            </div>
+            <p class="tier-foot">支付宝可开票。支持菲区 Plus 覆盖升级。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 ChatGPT Pro 10x">选购</a></p>
+          </article>
+          <article class="card tier rise">
+            <h3 class="tier-name">ChatGPT Pro 20x</h3>
+            <p class="tier-was">官方 $200/月，原价 <s>¥1,588</s></p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥1,370</b><small>/月，立减 ¥218</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥1,340</b><small>/月，再减 ¥30</small></p>
+            </div>
+            <p class="tier-foot">支付宝可开票。支持菲区 Plus / Pro 覆盖升级。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 ChatGPT Pro 20x">选购</a></p>
+          </article>
+          <article class="card tier rise">
+            <h3 class="tier-name">ChatGPT Pro 50x</h3>
+            <p class="tier-was">官方 $500/月，原价 ¥4,300</p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥4,300</b><small>/月，用码不减</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥4,000</b><small>智利区</small><b class="alt">¥4,200</b><small>菲区</small></p>
+            </div>
+            <p class="tier-foot">支付宝可开票。适合重度使用的顶配额度。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 ChatGPT Pro 50x">选购</a></p>
+          </article>
+        </div>
+
+        <article class="card codex rise">
+          <div>
+            <h3 class="tier-name">Codex 接码</h3>
+            <p class="tier-was">美国 +1 号码，原价 <s>¥25</s></p>
+          </div>
+          <div class="pays only">
+            <p class="pay ali"><span class="how">仅支付宝</span><b>¥15</b><small>/份，立减 ¥10</small></p>
+          </div>
+          <p class="tier-foot">仅限 Codex 首次登录，收不到免费换号，不可开票。验证后建议立即开启 MFA（两步验证），防止再次要求电话验证。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 Codex 接码">选购</a></p>
+        </article>
+
+        <div class="trio">
+          <article class="card tier rise">
+            <h3 class="tier-name">Gemini Pro</h3>
+            <p class="tier-was">官方 $20/月，原价 <s>¥200</s></p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥188</b><small>/月，立减 ¥12</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥184</b><small>/月，再减 ¥4</small></p>
+            </div>
+            <p class="tier-foot">美区个人 Google 账号直充，需提交 Google Cookie（登录凭据）。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 Gemini Pro">选购</a></p>
+          </article>
+          <article class="card tier rise">
+            <h3 class="tier-name">Gemini Ultra 5x</h3>
+            <p class="tier-was">官方 $99/月，原价 ¥888</p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥888</b><small>/月，用码不减</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥884</b><small>/月，减 ¥4</small></p>
+            </div>
+            <p class="tier-foot">美区个人 Google 账号直充，含 20 TB 云盘等。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 Gemini Ultra 5x">选购</a></p>
+          </article>
+          <article class="card tier rise">
+            <h3 class="tier-name">Gemini Ultra 20x</h3>
+            <p class="tier-was">官方 $199/月，原价 <s>¥1,688</s></p>
+            <div class="pays">
+              <p class="pay ali"><span class="how">支付宝</span><b>¥1,595</b><small>/月，立减 ¥93</small></p>
+              <p class="pay usdt"><span class="how">USDT</span><b>¥1,585</b><small>/月，再减 ¥10</small></p>
+            </div>
+            <p class="tier-foot">美区个人 Google 账号直充，含 30 TB 云盘等。<a class="more" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer" aria-label="选购 Gemini Ultra 20x">选购</a></p>
+          </article>
+        </div>
+        <p class="price-note">除 Codex 接码按份计价外，套餐均为 1 个月。价格于 2026 年 12 月 22 日在结算页逐项实测，可能随汇率和活动调整，请以实时结算价为准。</p>
+      </div>
+    </section>
+
+    <section class="band dark" id="steps">
+      <div class="wrap">
+        <div class="head rise">
+          <h2>四步，<span class="nb">大约三分钟。</span></h2>
+          <p class="lede">不用注册平台账号。付款和提交都在同一个订单页完成。</p>
+        </div>
+        <ol class="steps">
+          <li class="step rise">
+            <span class="step-no">第 1 步</span>
+            <h3>确认账号是 Free</h3>
+            <p>登录 ChatGPT，确认是个人免费版。以前用苹果内购订阅过的，要等宽限期彻底结束。拿不准就先用<a href="https://prodclub.ai/check" target="_blank" rel="noopener noreferrer">免费账号检测</a>查一下。</p>
+            <div class="demo"><div class="demo-row"><span>当前套餐</span><span class="tag">Free</span></div></div>
+          </li>
+          <li class="step rise">
+            <span class="step-no">第 2 步</span>
+            <h3>选套餐，扫码付款</h3>
+            <p>打开<a href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">专属入口</a>选好套餐，核对优惠后留下常用邮箱，用支付宝或 USDT 付款。收款码 20 分钟内有效。<strong>付款后请留在订单页，等它自动确认。</strong></p>
+            <div class="demo"><div class="demo-row"><span>已享专属优惠</span><span>立减 ¥33.00</span></div></div>
+          </li>
+          <li class="step rise">
+            <span class="step-no">第 3 步</span>
+            <h3>复制 Session，粘贴提交</h3>
+            <p>Session 是一段临时登录凭据。在已登录 ChatGPT 的<strong>同一个浏览器</strong>里打开下面的地址，全选复制整页内容，粘贴回订单页。手机请用 Safari 或 Chrome，不要用微信、QQ 内置浏览器。</p>
+            <div class="demo"><div class="demo-row"><code>https://chatgpt.com/api/auth/session</code>
+              <button class="copy-url" type="button" data-copy="https://chatgpt.com/api/auth/session" aria-label="复制 Session 地址"><span class="swap"><span class="idle">复制</span><span class="done">已复制</span></span></button></div></div>
+          </li>
+          <li class="step rise">
+            <span class="step-no">第 4 步</span>
+            <h3>等 1–2 分钟，开通</h3>
+            <p>订单显示「已完成」后，回到 ChatGPT 刷新页面或重新登录，就能看到会员已生效。最后再刷新一次 Session 页面或重新登录，更新会话。</p>
+            <div class="demo"><div class="demo-row"><span>当前套餐</span><span class="tag on">Plus</span></div></div>
+          </li>
+        </ol>
+        <div class="dark-act rise">
+          <a class="btn btn-main" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">开始第一步</a>
+          <a class="more" href="./session-guide.md">Session 报错了？查看排查指南</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mist" id="guarantee">
+      <div class="wrap">
+        <div class="head rise">
+          <h2>付款之前，<span class="nb">先把规则讲明白。</span></h2>
+        </div>
+        <div class="bento">
+          <article class="card tile t-session rise">
+            <h3>不用交密码，只提交一次 Session</h3>
+            <p>它只用于开通订阅这一步，平台说明开通后即删除。Session 能代表你的登录状态，所以只粘贴到自己的订单页，不要发到群聊、论坛或公开的 Issue 里。</p>
+            <div class="json" aria-hidden="true">{
+  <em>"user"</em>: <i>{ … }</i>,
+  <em>"expires"</em>: <i>"…"</i>,
+  <em>"accessToken"</em>: <i>"••••••••••••••••"</i>
+}</div>
+          </article>
+          <article class="card tile t-days rise">
+            <p class="huge">30<span>天</span></p>
+            <h3>订阅售后</h3>
+            <p>以订单页的售后截止日为准。越狱提示词、反向代理、多人共享或出租账号导致的封号，不在售后范围内。</p>
+          </article>
+          <article class="card tile t-refund rise">
+            <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+            <h3>没开通，全额退</h3>
+            <p>支付宝订单可在订单页直接申请退款，原路退回、不扣手续费，一般 24 小时内到账。USDT 订单联系客服，退到指定钱包。开通成功后不退款。</p>
+          </article>
+          <article class="card tile t-invoice rise">
+            <h3>公司报销，可以开国内发票</h3>
+            <p>选带「可开发票」标记的套餐并用支付宝付款，开通成功后把下面这些发给客服。另收 6% 税点，USDT 付款不可开票。</p>
+            <dl class="fields">
+              <div><dt>找到订单</dt><dd>订单号</dd></div>
+              <div><dt>开给谁</dt><dd>发票抬头</dd></div>
+              <div><dt>企业必填</dt><dd>纳税人识别号</dd></div>
+              <div><dt>发到哪里</dt><dd>收票邮箱</dd></div>
+            </dl>
+            <p><a class="more" href="./invoice-and-refund.md">查看开票与售后细则</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="others">
+      <div class="wrap">
+        <div class="head rise">
+          <h2>有外区账号？<span class="nb">也可以自己订。</span></h2>
+          <p class="lede">已经有稳定的美区 Apple ID，或外区 Google 账号和外币卡，可以走应用商店内购。不用提交 Session，准备工作会多一些。</p>
+        </div>
+        <div class="ways">
+          <article class="way rise">
+            <span class="way-no">方案二，iPhone 和 iPad</span>
+            <h3>Apple Pay 或<br>美区礼品卡</h3>
+            <p>需要一个美区 Apple ID，账单地址建议选免税州，例如俄勒冈、特拉华或蒙大拿。</p>
+            <ol>
+              <li>绑定能通过美区验证的 Apple Pay 外币卡；或在苹果美国官网、支付宝「出境」频道的正规渠道买美区 Apple Gift Card，首次建议 <span class="nb">$20–$25</span>。</li>
+              <li>只在 App Store 里切换到美区 ID，不要退出 iCloud。用礼品卡的，在头像页兑换余额。</li>
+              <li>下载 OpenAI 官方的 ChatGPT App，登录自己的账号，内购 Plus<span class="nb">（$19.99/月）</span>。</li>
+            </ol>
+            <p class="watch"><strong>留意：</strong>不要买闲鱼等渠道的低价黑卡，可能吞余额甚至封 ID。含汇率损耗约 ¥148–155，没有国内发票；取消订阅后还有苹果宽限期。</p>
+          </article>
+          <article class="way rise">
+            <span class="way-no">方案三，安卓手机</span>
+            <h3>Google Play<br>商店内购</h3>
+            <p>需要支持 GMS（谷歌移动服务）的安卓手机，以及外区 Google 账号。</p>
+            <ol>
+              <li>让网络所在地区始终和 Google 付款资料的国家一致，不要频繁切换。</li>
+              <li>在 Google Play 的「付款和订阅」里，绑定外币 Visa / Mastercard，或对应地区的 PayPal。</li>
+              <li>安装 OpenAI 官方的 ChatGPT App，登录自己的账号，在 Google Play 弹窗里完成订阅。</li>
+            </ol>
+            <p class="watch"><strong>留意：</strong>不建议新手买谷歌礼品卡，锁区风控很严，余额可能被冻结。绑卡被拒时不要反复重试。同样没有国内发票，默认每月自动续订。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band compare" id="compare">
+      <div class="wrap">
+        <div class="head rise"><h2>三种方法，放在一起看。</h2></div>
+        <table class="rise" role="table">
+          <caption class="sr">三种 ChatGPT Plus 开通方式对比</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <td></td>
+              <th scope="col" role="columnheader">原号直充<small>方案一</small></th>
+              <th scope="col" role="columnheader">Apple 内购<small>方案二</small></th>
+              <th scope="col" role="columnheader">Google Play<small>方案三</small></th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>ChatGPT Plus（1个月）</strong></td>
-              <td>$20 / 月</td>
-              <td>¥168.00</td>
-              <td class="price-strong">¥135.00 / 月（省 ¥33）</td>
-              <td>¥132.12 / 月（再减 ¥2.88）</td>
-            </tr>
-            <tr>
-              <td><strong>ChatGPT Pro 10x（1个月）</strong></td>
-              <td>$100 / 月</td>
-              <td>¥800.00</td>
-              <td class="price-strong">¥750.00 / 月（省 ¥50）</td>
-              <td>¥707（智利区）/ ¥740（菲区）</td>
-            </tr>
-            <tr>
-              <td><strong>ChatGPT Pro 20x（1个月）</strong></td>
-              <td>$200 / 月</td>
-              <td>¥1,588.00</td>
-              <td class="price-strong">¥1,370.00 / 月（省 ¥218）</td>
-              <td>¥1,340.00 / 月（再减 ¥30）</td>
-            </tr>
-            <tr>
-              <td><strong>ChatGPT Pro 50x（1个月）</strong></td>
-              <td>$500 / 月</td>
-              <td>¥4,300.00</td>
-              <td class="price-strong">¥4,300.00 / 月（用码不减）</td>
-              <td>¥4,000（智利区）/ ¥4,200（菲区）</td>
-            </tr>
-            <tr>
-              <td><strong>Codex 接码（US +1）</strong></td>
-              <td>—</td>
-              <td>¥25.00</td>
-              <td class="price-strong">¥15.00 / 份（省 ¥10）</td>
-              <td>仅支付宝（限 Codex 首次登录）</td>
-            </tr>
-            <tr>
-              <td><strong>Gemini Pro（1个月）</strong></td>
-              <td>$20 / 月</td>
-              <td>¥200.00</td>
-              <td class="price-strong">¥188.00 / 月（省 ¥12）</td>
-              <td>¥184.00 / 月（再减 ¥4）</td>
-            </tr>
-            <tr>
-              <td><strong>Gemini Ultra 5x（1个月）</strong></td>
-              <td>$99 / 月</td>
-              <td>¥888.00</td>
-              <td class="price-strong">¥888.00 / 月（用码不减）</td>
-              <td>¥884.00 / 月（减 ¥4）</td>
-            </tr>
-            <tr>
-              <td><strong>Gemini Ultra 20x（1个月）</strong></td>
-              <td>$199 / 月</td>
-              <td>¥1,688.00</td>
-              <td class="price-strong">¥1,595.00 / 月（省 ¥93）</td>
-              <td>¥1,585.00 / 月（再减 ¥10）</td>
-            </tr>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">Plus 每月</th><td role="cell">¥135，<span class="nb">USDT ¥132.12</span></td><td role="cell">$19.99，<span class="nb">约 ¥148–155</span></td><td role="cell">以商店结算价为准</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">怎么付</th><td role="cell">支付宝或 USDT</td><td role="cell">外币卡或美区礼品卡</td><td role="cell">外币卡或 PayPal</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">要准备什么</th><td role="cell">个人 Free 账号，提交一次 Session</td><td role="cell">美区 Apple ID</td><td role="cell">GMS 安卓手机和外区 Google 账号</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">国内发票</th><td role="cell">支付宝可开，加 6%</td><td role="cell">不支持</td><td role="cell">不支持</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">到期后</th><td role="cell">不自动扣费</td><td role="cell">自动续订</td><td role="cell">自动续订</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">主要顾虑</th><td role="cell">第三方代充，需要提交登录凭据</td><td role="cell">锁区风控，续订宽限期</td><td role="cell">地区不符容易拒付或锁卡</td></tr>
           </tbody>
         </table>
+        <div class="verdict rise">
+          <p>没有海外卡、不想折腾外区账号，或需要报销，选方案一。<span>共享号和合租镜像不推荐：多人共用，对话有泄露风险，也可能集体封号。</span></p>
+          <a class="btn btn-main" href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">用 U33RZ2 开通</a>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>4 步完成支付宝 / USDT 原号自助直充</h2>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-title">第 1 步：确认账号为个人 Free 免费版</div>
-          <div>确认 ChatGPT 处于 <code>Free</code> 状态且无未结束的苹果 iOS 订阅宽限期，可先在 <a href="https://prodclub.ai/check" target="_blank" rel="noopener noreferrer">免费账号检测</a> 查清状态。</div>
-        </li>
-        <li class="step">
-          <div class="step-title">第 2 步：进入专属入口下单并付款</div>
-          <div>打开 <a href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">https://prodclub.ai/r/U33RZ2</a> 选择套餐，确认显示「已享专属优惠」（未自动带入可手动填 <code>U33RZ2</code>），留常用邮箱后扫码付款。<strong>付款后留在订单页等待自动确认。</strong></div>
-        </li>
-        <li class="step">
-          <div class="step-title">第 3 步：获取并粘贴 Session 登录凭据</div>
-          <div>在同一浏览器登录 <code>chatgpt.com</code> 后，新开标签页访问 <code>https://chatgpt.com/api/auth/session</code>，全选复制整页 JSON 粘贴回订单页提交，无需账号密码。</div>
-        </li>
-        <li class="step">
-          <div class="step-title">第 4 步：等待 1–2 分钟自动开通</div>
-          <div>开通完成后回到 ChatGPT 刷新或重登即可使用；开通后可顺手刷新 Session 页面保护会话安全。</div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2>方案二与方案三：Apple Pay / Google Play 自助内购方法</h2>
-      <h3>方案二：Apple Pay / 美区 Apple ID + 礼品卡（iPhone / iPad）</h3>
-      <p>准备一个免税州（如俄勒冈、特拉华、蒙大拿）的美区 Apple ID：绑定可过美区验证的 Apple Pay 外币卡，或通过支付宝海外/苹果美国官网购买美区 Apple Gift Card（建议 $20–$25，切勿买闲鱼低价黑卡）；在 App Store 登录美区 ID（勿退 iCloud）兑换余额并下载 OpenAI 官方 ChatGPT App，应用内购 Plus（$19.99/月）。注意该方式无国内发票，含汇率损耗通常高于 ¥135，且取消订阅后存在苹果宽限期。</p>
-      <h3>方案三：Google Play 商店内购（安卓端）</h3>
-      <p>准备支持 GMS 谷歌服务的安卓机与外区 Google 账号，全程保持与付款资料国家一致的洁净节点；在 Google Play 绑定外币 Visa/Mastercard 或对应地区 PayPal（不建议新手买谷歌礼品卡，锁区风控极严易死卡），安装官方 ChatGPT App 后通过 Google Play 弹窗完成订阅。同样不支持国内报销开票。</p>
-      <div class="notice">
-        <strong>怎么选更省心：</strong>若没有海外卡、不想折腾锁区与黑卡风控或需要开票报销，优先直接走上方方案一（<a href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">专属入口</a>，优惠码 <code>U33RZ2</code>）。
+    <section class="band mist" id="faq">
+      <div class="wrap faq">
+        <div class="faq-head rise">
+          <h2>常见问题</h2>
+          <p>没找到答案？<br><a class="more" href="./faq.md">查看完整 FAQ</a></p>
+        </div>
+        <div class="faq-list rise">
+          <details open>
+            <summary>国内没有 Visa 或 Mastercard 信用卡怎么充值 ChatGPT Plus？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>最省心的是通过<a href="https://prodclub.ai/r/U33RZ2" target="_blank" rel="noopener noreferrer">原号自助代充入口</a>（优惠码 U33RZ2）用支付宝或 USDT 付款，Plus 折后 ¥135/月，提交一次 Session 后 1–2 分钟直充原号。有美区 Apple ID 或外区 Google 账号的用户，也可以用 Apple Pay、礼品卡或 Google Play 内购。</p></div>
+          </details>
+          <details>
+            <summary>ChatGPT 原号代充、Apple Pay 和 Google Play 充值哪个更划算？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>用优惠码 U33RZ2 原号直充，Plus 折后 ¥135/月（USDT 约 ¥132.12/月），比苹果美区礼品卡（$19.99，含汇率损耗约 ¥148–155）更实惠，不需要外区账号，支付宝付款后还能开具国内发票报销。</p></div>
+          </details>
+          <details>
+            <summary>ChatGPT 原号代充需要提供账号密码吗？提交 Session 安全吗？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>不需要提供密码。Session 仅用于自动开通订阅这一步，平台说明开通完成后即删除。你也可以在开通后刷新 Session 页面或重新登录，更新会话。Session 能代表你的登录状态，请不要发给其他人。</p></div>
+          </details>
+          <details>
+            <summary>原号直充会不会封号？售后怎么保障？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>平台说明其走正规渠道充值，正常使用不会因为充值动作被封号，并带 30 天订阅售后（以订单页售后截止日为准）。账号状态最终由 OpenAI 判定。越狱破甲、反向代理、多人共享或出租账号等违规使用导致的封号，不在售后范围内。</p></div>
+          </details>
+          <details>
+            <summary>付了款还没开通，可以退款吗？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>可以。尚未开通成功的支付宝订单，可在订单页直接「申请退款」，全额原路退回且不扣手续费，一般 24 小时内到账。USDT 订单带订单号联系客服，退回指定钱包地址。</p></div>
+          </details>
+          <details>
+            <summary>ChatGPT Plus / Pro 代充可以开发票给公司报销吗？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>可以。选购报价页带有「可开发票」标记的套餐并使用支付宝付款，订阅开通成功后带订单号、发票抬头、税号和收票邮箱联系客服，即可开具国内发票（另收 6% 税点；USDT 付款不可开票）。</p></div>
+          </details>
+          <details>
+            <summary>会给我一个新号吗？聊天记录会丢吗？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>不会。三种方案都是在你的原账号上开通，历史对话、记忆设置和自定义配置都会保留。</p></div>
+          </details>
+          <details>
+            <summary>订单页不小心关掉了，怎么找回？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>订单链接和订单号会发到你下单时填写的邮箱。也可以点平台网站底部的「找回订单」，凭邮箱找回后继续提交 Session 或申请售后。</p></div>
+          </details>
+          <details>
+            <summary>到期后会自动扣费吗？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>方案一不会自动扣费，到期回到 Free 后重新下单即可。Apple 和 Google Play 内购默认按月自动续订，不想续费请提前在对应商店的订阅管理里取消。</p></div>
+          </details>
+          <details>
+            <summary>Codex 首次登录要手机号验证，+86 收不到怎么办？<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+            <div class="ans"><p>可以在同一入口选择 Codex 接码（美国 +1），折后 ¥15/份，原价 ¥25，仅支持支付宝，仅限 Codex 首次登录。付款后在订单页获取号码，收不到可免费换号。验证后建议立即开启 MFA。详见 <a href="./codex-sms-guide.md">Codex 接码教程</a>。</p></div>
+          </details>
+        </div>
       </div>
     </section>
+  </main>
 
-    <section class="card">
-      <h2>高频问题速答（FAQ）</h2>
-      <details open>
-        <summary>1. 原号直充会不会封号？售后怎么保障？</summary>
-        <p>走正规渠道充值，正常使用不会因为充值动作被封号，且带 30 天订阅售后（以订单页售后截止日为准）。越狱破甲、反向代理、多人共享/出租账号等违规使用导致的封号不在售后范围内。</p>
-      </details>
-      <details>
-        <summary>2. 付了款还没开通可以退款吗？</summary>
-        <p>可以。尚未开通成功的支付宝订单支持在订单页直接「申请退款」，全额原路退回且不扣手续费，一般 24 小时内到账；USDT 订单带订单号联系客服退回指定钱包地址。</p>
-      </details>
-      <details>
-        <summary>3. 公司报销怎么开发票？</summary>
-        <p>购买报价页带有「可开发票」标识的商品且使用<strong>支付宝</strong>付款，开通成功后带订单号、发票抬头、纳税人识别号（企业必填）与收票邮箱联系客服申请即可（另收 6% 税点；USDT 付款不可开票）。</p>
-      </details>
-    </section>
+  <footer>
+    <div class="wrap foot">
+      <nav aria-label="更多文档">
+        <a href="./session-guide.md">Session 报错排查</a>
+        <a href="./invoice-and-refund.md">开发票与售后细则</a>
+        <a href="./codex-sms-guide.md">Codex 接码教程</a>
+        <a href="./faq.md">完整 FAQ</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://github.com/pkdelk/chatgpt-plus-pro-zh-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </nav>
+      <p>OpenAI、ChatGPT、Codex、Apple、App Store、Apple Pay、Google、Google Play、Gemini 等名称与商标归各自权利人所有。本页为独立中文使用指南，与上述官方无隶属或合作关系。请遵守各平台的服务条款。</p>
+      <p>本页含作者的邀请链接（优惠码 U33RZ2）。内容更新于 2026 年 12 月 22 日。</p>
+    </div>
+  </footer>
+  <div class="sr" role="status" aria-live="polite" id="live"></div>
 
-    <footer>
-      <p>更多文档：<a href="./session-guide.md">Session 报错排查</a> · <a href="./invoice-and-refund.md">开发票与售后细则</a> · <a href="./codex-sms-guide.md">Codex 接码教程</a> · <a href="./faq.md">完整 FAQ</a> · <a href="./llms.txt">llms.txt</a></p>
-      <p>OpenAI、ChatGPT、Apple、Google 等商标归各自权利人所有。本页为独立中文使用指南，与上述官方无隶属关系。</p>
-    </footer>
-  </div>
+  <script>
+    (function () {
+      var calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+      // 复制
+      var live = document.getElementById('live');
+      function legacyCopy(text) {
+        var t = document.createElement('textarea');
+        t.value = text; t.readOnly = true;
+        t.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.appendChild(t); t.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        t.remove();
+        return ok;
+      }
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        var timer;
+        btn.addEventListener('click', async function () {
+          var text = btn.dataset.copy, ok = false;
+          try {
+            await Promise.race([navigator.clipboard.writeText(text), new Promise(function (_, no) { setTimeout(no, 800); })]);
+            ok = true;
+          } catch (e) { ok = legacyCopy(text); btn.focus(); }
+          live.textContent = '';
+          if (!ok) { live.textContent = '复制失败，请手动复制'; prompt('请手动复制', text); return; }
+          btn.classList.add('copied');
+          live.textContent = '已复制 ' + text;
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.classList.remove('copied'); }, 2000);
+        });
+      });
+
+      // 手机菜单
+      var toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('menu');
+      function setMenu(open) { menu.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); }
+      toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+      });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) setMenu(false); });
+
+      // 手风琴
+      document.querySelectorAll('details').forEach(function (d) {
+        var box = d.querySelector('.ans'), run;
+        d.querySelector('summary').addEventListener('click', function (e) {
+          if (calm.matches || !box.animate) return;
+          e.preventDefault();
+          var opening = !d.open || d.classList.contains('closing');
+          var from = d.open ? box.offsetHeight : 0;
+          if (run) run.cancel();
+          d.classList.toggle('closing', !opening);
+          d.open = true;
+          run = box.animate({ height: [from + 'px', (opening ? box.scrollHeight : 0) + 'px'] }, { duration: 340, easing: 'cubic-bezier(.28,.11,.32,1)' });
+          run.onfinish = function () { if (!opening) { d.open = false; d.classList.remove('closing'); } run = null; };
+        });
+      });
+
+      // 渐入
+      var items = document.querySelectorAll('.rise');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (list) {
+        list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      items.forEach(function (n) { io.observe(n); });
+    })();
+  </script>
 </body>
 </html>
